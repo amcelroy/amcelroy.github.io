@@ -3,13 +3,13 @@
   "product": "gol-v1",
   "target": "esp32s3",
   "channel": "stable",
-  "version": "0.2.2",
-  "build": 6,
-  "published_at": "2026-10-07T01:45:34Z",
+  "version": "0.2.3",
+  "build": 7,
+  "published_at": "2026-12-17T16:08:55Z",
   "image": {
-    "url": "https://austin.engineer/firmware/gol/gol-0.2.2+6.bin",
+    "url": "https://austin.engineer/firmware/gol/gol-0.2.3+7.bin",
     "size": 3145728,
-    "sha256": "f424cfb377a33b62f67eaac6ef2623278f2827ede46d31efbc6ec78598f9e80a"
+    "sha256": "23fbdf762764f334e2ebbe2117169efcb861aae3601117146cf00898c4237d41"
   },
   "release_notes_url": "https://austin.engineer/gol"
 }
