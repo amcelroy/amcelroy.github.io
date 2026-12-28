@@ -32,7 +32,7 @@
 				</svelte:fragment>
 				<span>Virtual Geocache</span>
 			</AppRailAnchor>
-			<AppRailAnchor href="/classics" selected={$page.url.pathname.startsWith('/classics')}>
+			<AppRailAnchor href="/classics/" data-sveltekit-reload selected={$page.url.pathname.startsWith('/classics')}>
 				<svelte:fragment slot="lead">
 					<img alt="Classics Engine" src="/classics-icon.png" width=24 height=24 class="rounded"/>
 				</svelte:fragment>

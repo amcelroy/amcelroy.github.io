@@ -1,5 +1,36 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+
 	let launched = false;
+	let isolated = true;
+
+	onMount(() => {
+		isolated = Boolean(window.crossOriginIsolated);
+		if (!isolated && window.location.pathname === '/classics') {
+			window.location.replace('/classics/' + window.location.search + window.location.hash);
+			return;
+		}
+		if (!isolated && window.isSecureContext && 'serviceWorker' in navigator) {
+			const reloadOnce = () => {
+				try {
+					if (sessionStorage.getItem('coiReloaded') === '1') return;
+					sessionStorage.setItem('coiReloaded', '1');
+				} catch (_err) {
+					// Ignore storage errors and still reload once.
+				}
+				window.location.reload();
+			};
+			navigator.serviceWorker
+				.register('/classics/coi-serviceworker.js', { scope: '/classics/' })
+				.then(() => navigator.serviceWorker.ready)
+				.then(() => {
+					if (!window.crossOriginIsolated) {
+						reloadOnce();
+					}
+				})
+				.catch((err) => console.warn('COI service worker registration failed:', err));
+		}
+	});
 </script>
 
 <svelte:head>
@@ -70,6 +101,13 @@
 </div>
 
 <div class="shadow border m-8 rounded-lg variant-glass-surface p-2">
+	{#if !isolated}
+		<div class="m-3 rounded-lg border border-warning-500/60 bg-warning-500/15 p-3 text-xs">
+			<strong>Note:</strong> Cross-Origin Isolation (<code>SharedArrayBuffer</code>) is not active
+			yet. Make sure you're visiting over <strong>HTTPS</strong> or <strong>localhost</strong> (or
+			try refreshing once).
+		</div>
+	{/if}
 	{#if !launched}
 		<div
 			class="flex flex-col items-center justify-center gap-4 rounded-lg border border-surface-500/40 bg-[#080a1c] py-20 px-6 text-center"

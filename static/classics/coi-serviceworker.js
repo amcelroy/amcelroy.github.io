@@ -35,24 +35,39 @@ if (typeof window === "undefined") {
   });
 } else {
   (() => {
-    if (window.crossOriginIsolated) return;
+    if (window.crossOriginIsolated) {
+      try {
+        sessionStorage.removeItem("coiReloaded");
+      } catch (_err) {
+        // Ignore storage access errors in restricted contexts.
+      }
+      return;
+    }
     if (!window.isSecureContext || !("serviceWorker" in navigator)) return;
+
+    const reloadOnce = () => {
+      try {
+        if (sessionStorage.getItem("coiReloaded") === "1") return;
+        sessionStorage.setItem("coiReloaded", "1");
+      } catch (_err) {
+        // Ignore storage access errors and still attempt one reload.
+      }
+      window.location.reload();
+    };
 
     const scriptSrc = document.currentScript ? document.currentScript.src : "coi-serviceworker.js";
     navigator.serviceWorker
       .register(scriptSrc)
       .then((reg) => {
-        if (reg.active && !navigator.serviceWorker.controller && !sessionStorage.getItem("coiReloaded")) {
-          sessionStorage.setItem("coiReloaded", "1");
-          window.location.reload();
+        if (reg.active) {
+          reloadOnce();
         }
         reg.addEventListener("updatefound", () => {
           const nw = reg.installing;
           if (!nw) return;
           nw.addEventListener("statechange", () => {
-            if (nw.state === "activated" && !sessionStorage.getItem("coiReloaded")) {
-              sessionStorage.setItem("coiReloaded", "1");
-              window.location.reload();
+            if (nw.state === "activated") {
+              reloadOnce();
             }
           });
         });
