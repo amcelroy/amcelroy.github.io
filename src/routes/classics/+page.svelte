@@ -6,30 +6,6 @@
 
 	onMount(() => {
 		isolated = Boolean(window.crossOriginIsolated);
-		if (!isolated && window.location.pathname === '/classics') {
-			window.location.replace('/classics/' + window.location.search + window.location.hash);
-			return;
-		}
-		if (!isolated && window.isSecureContext && 'serviceWorker' in navigator) {
-			const reloadOnce = () => {
-				try {
-					if (sessionStorage.getItem('coiReloaded') === '1') return;
-					sessionStorage.setItem('coiReloaded', '1');
-				} catch (_err) {
-					// Ignore storage errors and still reload once.
-				}
-				window.location.reload();
-			};
-			navigator.serviceWorker
-				.register('/classics/coi-serviceworker.js', { scope: '/classics/' })
-				.then(() => navigator.serviceWorker.ready)
-				.then(() => {
-					if (!window.crossOriginIsolated) {
-						reloadOnce();
-					}
-				})
-				.catch((err) => console.warn('COI service worker registration failed:', err));
-		}
 	});
 </script>
 

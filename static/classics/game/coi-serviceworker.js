@@ -16,7 +16,7 @@ if (typeof window === "undefined") {
     event.respondWith(
       fetch(req)
         .then((response) => {
-          if (response.status === 0 || response.type === "opaque") return response;
+          if (response.status === 0 || response.type === "opaque" || (response.status >= 300 && response.status < 400)) return response;
           const headers = new Headers(response.headers);
           headers.set("Cross-Origin-Embedder-Policy", "require-corp");
           headers.set("Cross-Origin-Opener-Policy", "same-origin");
@@ -35,38 +35,58 @@ if (typeof window === "undefined") {
   });
 } else {
   (() => {
+    const reloadKey = "coiReloaded:" + window.location.pathname;
     if (window.crossOriginIsolated) {
       try {
-        sessionStorage.removeItem("coiReloaded");
+        sessionStorage.removeItem(reloadKey);
       } catch (_err) {
         // Ignore storage access errors in restricted contexts.
+      }
+      if (window.name === reloadKey) {
+        window.name = "";
       }
       return;
     }
     if (!window.isSecureContext || !("serviceWorker" in navigator)) return;
 
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    if (hadController) {
+      // Already controlled by a service worker but still not isolated; avoid reload loops.
+      return;
+    }
+
+    let reloading = false;
     const reloadOnce = () => {
+      if (reloading || window.crossOriginIsolated) return;
       try {
-        if (sessionStorage.getItem("coiReloaded") === "1") return;
-        sessionStorage.setItem("coiReloaded", "1");
+        if (sessionStorage.getItem(reloadKey) === "1") return;
+        sessionStorage.setItem(reloadKey, "1");
       } catch (_err) {
-        // Ignore storage access errors and still attempt one reload.
+        if (window.name === reloadKey) return;
+        window.name = reloadKey;
       }
+      reloading = true;
       window.location.reload();
     };
+
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!window.crossOriginIsolated) {
+        reloadOnce();
+      }
+    });
 
     const scriptSrc = document.currentScript ? document.currentScript.src : "coi-serviceworker.js";
     navigator.serviceWorker
       .register(scriptSrc)
       .then((reg) => {
-        if (reg.active) {
+        if (reg.active && !navigator.serviceWorker.controller) {
           reloadOnce();
         }
         reg.addEventListener("updatefound", () => {
           const nw = reg.installing;
           if (!nw) return;
           nw.addEventListener("statechange", () => {
-            if (nw.state === "activated") {
+            if (nw.state === "activated" && !window.crossOriginIsolated) {
               reloadOnce();
             }
           });
