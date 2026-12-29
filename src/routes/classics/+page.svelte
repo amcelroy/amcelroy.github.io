@@ -123,7 +123,7 @@
 			<div>
 				<h2 class="h4 text-white">Act 1: The Cave of Mystery</h2>
 				<p class="text-sm opacity-75 mt-1">
-					~36 MB WebAssembly build · Works on desktop &amp; mobile (Firefox, Chrome, Safari)
+					~34 MB WebAssembly build · Works on desktop &amp; mobile (Firefox, Chrome, Safari)
 				</p>
 			</div>
 			<div class="flex flex-wrap justify-center gap-3 mt-1">
@@ -170,6 +170,11 @@
 <div class="shadow border m-8 rounded-lg variant-glass-surface p-2">
 	<h2 class="h3 m-3">What's in This Tech Demo</h2>
 	<ul class="list-disc ml-8 m-3 space-y-2">
+		<li>
+			<strong>Title screen &amp; retro 16-bit SFX</strong> — data-driven launch screen
+			(<code>NEW GAME</code> / <code>CONTINUE</code> / free <code>.epub</code>) and 14 synthesized
+			16-bit sound effects across menus, exploration, and combat.
+		</li>
 		<li>
 			<strong>Chapters I–II playable prologue</strong> across 7 painted 16-bit Arizona maps, from
 			Captain Powell's departure to the Cave of Mystery and the red star Barsoom.
