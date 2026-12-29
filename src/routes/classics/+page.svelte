@@ -14,7 +14,7 @@
 	<script src="/classics/coi-serviceworker.js"></script>
 </svelte:head>
 
-<div class="shadow border m-8 rounded-lg variant-glass-surface p-2">
+<div class="shadow border m-2 md:m-8 rounded-lg variant-glass-surface p-2">
 	<div class="flex flex-wrap items-center justify-between gap-4 m-3">
 		<div class="flex items-center gap-3">
 			<img
@@ -76,7 +76,7 @@
 	</p>
 </div>
 
-<div class="shadow border m-8 rounded-lg variant-glass-surface p-2">
+<div class="shadow border m-2 md:m-8 rounded-lg variant-glass-surface p-2">
 	{#if !isolated}
 		<div class="m-3 rounded-lg border border-warning-500/60 bg-warning-500/15 p-3 text-xs">
 			<strong>Note:</strong> Cross-Origin Isolation (<code>SharedArrayBuffer</code>) is not active
@@ -136,14 +136,14 @@
 			<code>F4</code> Touch Preview
 		</p>
 		<p>
-			<strong>Phone / Touch:</strong> Landscape fullscreen recommended — virtual thumbstick +
-			<code>ACT</code> / <code>MENU</code> / <code>BOOK</code> buttons, tap dialogue to advance, tap
-			enemies directly to target.
+			<strong>Phone / Touch:</strong> Works in portrait (Game Boy-style bottom pad) or landscape
+			fullscreen (handheld side wings) — virtual thumbstick + <code>ACT</code> / <code>MENU</code>
+			/ <code>BOOK</code> buttons, tap dialogue to advance, tap enemies directly to target.
 		</p>
 	</div>
 </div>
 
-<div class="shadow border m-8 rounded-lg variant-glass-surface p-2">
+<div class="shadow border m-2 md:m-8 rounded-lg variant-glass-surface p-2">
 	<h2 class="h3 m-3">What's in This Tech Demo</h2>
 	<ul class="list-disc ml-8 m-3 space-y-2">
 		<li>
