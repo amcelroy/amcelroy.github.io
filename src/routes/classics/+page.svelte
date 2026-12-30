@@ -136,9 +136,10 @@
 			<code>F4</code> Touch Preview
 		</p>
 		<p>
-			<strong>Phone / Touch:</strong> Works in portrait (Game Boy-style bottom pad) or landscape
-			fullscreen (handheld side wings) — virtual thumbstick + <code>ACT</code> / <code>MENU</code>
-			/ <code>BOOK</code> buttons, tap dialogue to advance, tap enemies directly to target.
+			<strong>Phone / Touch:</strong> Works in portrait (SNES-style bottom deck with
+			<code>SELECT</code> / <code>START</code>) or landscape fullscreen (side wings) — 8-way Cross
+			D-Pad + purple/lavender <code>A</code> (ACT) / <code>B</code> (BACK) / <code>X</code> (MENU) /
+			<code>Y</code> (BOOK) buttons, tap dialogue to advance, tap enemies directly to target.
 		</p>
 	</div>
 </div>
